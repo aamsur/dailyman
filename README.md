@@ -11,11 +11,11 @@ A collection of productivity skills for Claude Code designed to streamline daily
 - **Claude Code** - Available as CLI, desktop app, web app, or IDE extensions
 - See individual skill documentation for specific requirements
 
-## Features
+## Skills
 
-### 🔍 PR Reviewer Skill
+### 🔍 PR Reviewer
 
-Comprehensive multi-PR review tool that provides a **helicopter view** of your team's work. Designed for IT Managers and Tech Leads who need to review multiple PRs from different repositories and understand the **big picture** of how changes interconnect.
+Comprehensive multi-PR review tool that provides a helicopter view of your team's work. Designed for IT Managers and Tech Leads who need to review multiple PRs from different repositories and understand the big picture of how changes interconnect.
 
 **📖 [Read full documentation →](.claude/skills/pr-reviewer/README.md)**
 
@@ -30,25 +30,6 @@ cd dailyman
 ```
 
 Skills will be automatically available in Claude Code.
-
-## Quick Start
-
-### PR Reviewer
-
-Review single or multiple PRs with helicopter view:
-
-```bash
-# Single PR
-/pr-reviewer https://github.com/org/repo/pull/123
-
-# Multiple PRs across repositories
-/pr-reviewer https://github.com/org/api/pull/123|https://github.com/org/frontend/pull/456
-
-# Focused review
-/pr-reviewer --focus security https://github.com/org/repo/pull/123
-```
-
-**For detailed usage and setup**, see [PR Reviewer Documentation](.claude/skills/pr-reviewer/README.md)
 
 ## Project Structure
 
