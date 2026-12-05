@@ -10,7 +10,7 @@ echo "   .claude/skills/pr-reviewer/pr-reviewer.sh https://github.com/owner/repo
 echo ""
 
 echo "2. Multiple PRs:"
-echo "   .claude/skills/pr-reviewer/pr-reviewer.sh https://github.com/owner/repo/pull/123|https://github.com/owner/repo/pull/124"
+echo "   .claude/skills/pr-reviewer/pr-reviewer.sh 'https://github.com/owner/repo/pull/123|https://github.com/owner/repo/pull/124'"
 echo ""
 
 echo "3. Security Focus:"

@@ -101,9 +101,9 @@ For each finding, provide detailed analysis:
 
 | Task # | Category | Description | Files Affected | Status |
 |--------|----------|-------------|----------------|--------|
-| 1 | Feature | Added FPK number field to claims | `models/anp_claims.py`, `requests/anp_claim_req.py` | ✅ Complete |
-| 2 | Enhancement | Updated PDF template with new section | `helpers/pyfpdf.py` | ⚠️ Incomplete |
-| 3 | Refactor | Modified query logic for admin role | `repository/anp_claims_repository.py` | ✅ Complete |
+| 1 | Feature | Added reference number field to orders | `models/order.py`, `requests/order_request.py` | ✅ Complete |
+| 2 | Enhancement | Updated invoice PDF with new section | `helpers/pdf_builder.py` | ⚠️ Incomplete |
+| 3 | Refactor | Modified query logic for admin role | `repository/order_repository.py` | ✅ Complete |
 
 **Status Icons:**
 - ✅ Complete
@@ -125,9 +125,9 @@ For each finding, provide detailed analysis:
 
 | File | Changes | Risk | Notes |
 |------|---------|------|-------|
-| [apps/helpers/pyfpdf.py](https://github.com/{repo}/blob/{sha}/apps/helpers/pyfpdf.py) | +407 / -23 | 🟠 HIGH | Large refactor, duplicate code |
-| [apps/models/data/anp_claims.py](https://github.com/{repo}/blob/{sha}/apps/models/data/anp_claims.py) | +1 / -0 | 🟢 LOW | Simple field addition |
-| [apps/repository/anp_claims_repository.py](https://github.com/{repo}/blob/{sha}/apps/repository/anp_claims_repository.py) | +46 / -2 | 🟡 MEDIUM | Query logic change |
+| [apps/helpers/pdf_builder.py](https://github.com/{repo}/blob/{sha}/apps/helpers/pdf_builder.py) | +407 / -23 | 🟠 HIGH | Large refactor, duplicate code |
+| [apps/models/order.py](https://github.com/{repo}/blob/{sha}/apps/models/order.py) | +1 / -0 | 🟢 LOW | Simple field addition |
+| [apps/repository/order_repository.py](https://github.com/{repo}/blob/{sha}/apps/repository/order_repository.py) | +46 / -2 | 🟡 MEDIUM | Query logic change |
 
 ---
 
@@ -180,7 +180,7 @@ Use the Repository and Commit SHA provided in the "PR Link Context" section abov
 
 **Examples:**
 - Instead of: `workflow_repo.py:184`
-- Write: `[workflow_repo.py:184](https://github.com/kodyland/unidev-workflow-api/blob/abc123/apps/repository/workflow_repo.py#L184)`
+- Write: `[workflow_repo.py:184](https://github.com/acme/workflow-api/blob/abc123/apps/repository/workflow_repo.py#L184)`
 
 - Instead of: `file.py:123-145`
 - Write: `[file.py:123-145](https://github.com/owner/repo/blob/abc123/path/to/file.py#L123-L145)`
@@ -192,6 +192,72 @@ Apply this to ALL location references in:
 - Any other location references
 
 **REMINDER**: All findings must reference specific lines/sections from the diff shown above.
+
+EOF
+}
+
+# Short summary output (--output summary)
+generate_summary_format_prompt() {
+    local prompt_file="$1"
+
+    cat >> "$prompt_file" << 'EOF'
+
+---
+
+## Output Format (Summary)
+
+Keep the review short, for a quick decision:
+
+1. **Executive Summary Table**: Assessment (APPROVE / REQUEST CHANGES / NEEDS DISCUSSION), Risk Level (🟢 LOW / 🟡 MEDIUM / 🟠 HIGH / 🔴 CRITICAL), and issue counts per priority.
+2. **Top Findings**: at most 5 bullets, CRITICAL and HIGH first, each with a clickable location link `[file.py:123](https://github.com/{Repository}/blob/{Commit SHA}/file.py#L123)` built from the "PR Link Context" above.
+3. **Merge Recommendation**: one sentence with any conditions.
+
+All findings must reference specific lines from the diff shown above.
+
+EOF
+}
+
+# Machine-readable output (--output json)
+generate_json_format_prompt() {
+    local prompt_file="$1"
+
+    cat >> "$prompt_file" << 'EOF'
+
+---
+
+## Output Format (JSON)
+
+Respond with ONE valid JSON object and nothing else (no prose, no code fences), using this shape:
+
+{
+  "assessment": "APPROVE | REQUEST_CHANGES | NEEDS_DISCUSSION",
+  "risk_level": "low | medium | high | critical",
+  "partial_review": false,
+  "findings": [
+    {
+      "severity": "critical | high | medium | low",
+      "category": "security | bug | performance | code_quality | documentation | testing | architecture | style",
+      "pr": "<PR URL>",
+      "file": "path/to/file.py",
+      "start_line": 123,
+      "end_line": 145,
+      "link": "https://github.com/{Repository}/blob/{Commit SHA}/path/to/file.py#L123-L145",
+      "issue": "...",
+      "impact": "...",
+      "recommendation": "..."
+    }
+  ],
+  "tasks": [
+    { "category": "feature | enhancement | bugfix | refactor", "description": "...", "files": ["..."], "status": "complete | incomplete | in_progress | broken" }
+  ],
+  "cross_pr": [
+    { "pr": "<PR URL>", "dependencies": "...", "conflicts": "...", "integration_risk": "low | medium | high" }
+  ],
+  "merge_recommendation": "...",
+  "next_steps": ["..."]
+}
+
+Set "partial_review" to true if any diff above was truncated. All findings must reference specific lines from the diff shown above.
 
 EOF
 }

@@ -11,7 +11,8 @@ const path = require('path');
 
 // Configuration
 const SKILL_DIR = __dirname;
-const CONFIG_PATH = path.join(SKILL_DIR, '..', 'pr-reviewer.json');
+// Config lives at .claude/pr-reviewer.json (two levels up from the skill dir)
+const CONFIG_PATH = path.join(SKILL_DIR, '..', '..', 'pr-reviewer.json');
 const SCRIPT_PATH = path.join(SKILL_DIR, 'pr-reviewer.sh');
 
 /**
@@ -80,8 +81,11 @@ function parseArgs(argv) {
             args.context = argv[++i];
         } else if (arg === '--output' && i + 1 < argv.length) {
             args.output = argv[++i];
-        } else if (arg.startsWith('http')) {
-            args.prUrls.push(arg);
+        } else if (arg.startsWith('-')) {
+            throw new Error(`Unknown option or missing value: ${arg}`);
+        } else {
+            // One or more URLs, separated by pipe
+            args.prUrls.push(...arg.split('|').map((u) => u.trim()).filter(Boolean));
         }
     }
 
