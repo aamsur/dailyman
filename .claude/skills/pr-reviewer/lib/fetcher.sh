@@ -4,9 +4,6 @@
 # Note: these functions run inside `if ! fetch_all_prs`, where `set -e` is
 # suspended, so every command that can fail is checked explicitly.
 
-SCRIPT_DIR="${SCRIPT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
-source "${SCRIPT_DIR}/lib/github_links.sh"
-
 # Fetch PR metadata and diff using the appropriate CLI
 fetch_pr_metadata() {
     local url="$1"
